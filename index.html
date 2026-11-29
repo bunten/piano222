@@ -1,0 +1,61 @@
+!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>JavaScriptピアノ</title>
+
+<style>
+body {
+    text-align: center;
+    background-color: lightyellow;
+}
+
+button {
+    width: 65px;
+    height: 180px;
+    font-size: 24px;
+    background-color: white;
+    border: 2px solid black;
+    cursor: pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>JavaScriptピアノ</h1>
+
+<p>鍵盤を押して音を出してみよう！</p>
+
+<button onclick="playSound(261.63)">ド</button>
+<button onclick="playSound(293.66)">レ</button>
+<button onclick="playSound(329.63)">ミ</button>
+<button onclick="playSound(349.23)">ファ</button>
+<button onclick="playSound(392.00)">ソ</button>
+<button onclick="playSound(440.00)">ラ</button>
+<button onclick="playSound(493.88)">シ</button>
+<button onclick="playSound(523.25)">ド</button>
+
+<script>
+
+const audio = new AudioContext();
+
+function playSound(hz) {
+
+    const sound = audio.createOscillator();
+
+    sound.frequency.value = hz;
+
+    sound.connect(audio.destination);
+
+    sound.start();
+
+    sound.stop(audio.currentTime + 0.5);
+
+}
+
+</script>
+
+</body>
+</html>
